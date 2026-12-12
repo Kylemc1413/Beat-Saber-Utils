@@ -6,7 +6,7 @@
     <Title>BS_Utils</Title>
     <Authors>Kyle1413</Authors>
     <Version>1.14.4</Version>
-    <GameVersion>1.44.2</GameVersion>
+    <GameVersion>1.45.3</GameVersion>
     <Description>A basic library for Beat Saber mods to use.</Description>
     <RepositoryUrl>https://github.com/Kylemc1413/Beat-Saber-Utils</RepositoryUrl>
   </PropertyGroup>

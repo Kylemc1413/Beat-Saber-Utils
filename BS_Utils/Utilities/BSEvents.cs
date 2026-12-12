@@ -253,20 +253,20 @@ namespace BS_Utils.Utilities
         {
             switch (results.levelEndStateType)
             {
-                case LevelCompletionResults.LevelEndStateType.Cleared:
+                case LevelCompletionResultsBase.LevelEndStateType.Cleared:
                     InvokeAll(levelCleared, data, results);
                     break;
-                case LevelCompletionResults.LevelEndStateType.Failed:
-                    InvokeAll(results.levelEndAction == LevelCompletionResults.LevelEndAction.Restart ? levelRestarted : levelFailed, data, results);
+                case LevelCompletionResultsBase.LevelEndStateType.Failed:
+                    InvokeAll(results.levelEndAction == LevelCompletionResultsBase.LevelEndAction.Restart ? levelRestarted : levelFailed, data, results);
                     break;
             }
 
             switch (results.levelEndAction)
             {
-                case LevelCompletionResults.LevelEndAction.Quit:
+                case LevelCompletionResultsBase.LevelEndAction.Quit:
                     InvokeAll(levelQuit, data, results);
                     break;
-                case LevelCompletionResults.LevelEndAction.Restart:
+                case LevelCompletionResultsBase.LevelEndAction.Restart:
                     InvokeAll(levelRestarted, data, results);
                     break;
             }

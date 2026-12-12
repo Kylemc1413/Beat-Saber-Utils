@@ -19,10 +19,10 @@ namespace BS_Utils.Gameplay.HarmonyPatches
     class ScoreSubmissionInsurance1
     {
         private static readonly FieldAccessor<GameplayCoreSceneSetupData, PracticeSettings>.Accessor PracticeSettingsAccessor = FieldAccessor<GameplayCoreSceneSetupData, PracticeSettings>.GetAccessor("practiceSettings");
-        private static readonly FieldAccessor<LevelCompletionResults, int>.Accessor MultipliedScoreAccessor = FieldAccessor<LevelCompletionResults, int>.GetAccessor("multipliedScore");
-        static void Postfix(ref LevelCompletionResults __result, LevelCompletionResults.LevelEndStateType levelEndStateType)
+        private static readonly FieldAccessor<LevelCompletionResultsBase, LevelScore>.Accessor LevelScoreAccessor = FieldAccessor<LevelCompletionResultsBase, LevelScore>.GetAccessor("score");
+        static void Postfix(ref LevelCompletionResults __result, LevelCompletionResultsBase.LevelEndStateType levelEndStateType)
         {
-            if ((ScoreSubmission.WasDisabled || ScoreSubmission.disabled || ScoreSubmission.prolongedDisable) && levelEndStateType == LevelCompletionResults.LevelEndStateType.Cleared && Plugin.scenesTransitionSetupData != null)
+            if ((ScoreSubmission.WasDisabled || ScoreSubmission.disabled || ScoreSubmission.prolongedDisable) && levelEndStateType == LevelCompletionResultsBase.LevelEndStateType.Cleared && Plugin.scenesTransitionSetupData != null)
             {
                 var gameplayCoreSceneSetupData = Plugin.scenesTransitionSetupData._sceneSetupDataArray.OfType<GameplayCoreSceneSetupData>().FirstOrDefault();
                 if (gameplayCoreSceneSetupData != null)
@@ -31,7 +31,9 @@ namespace BS_Utils.Gameplay.HarmonyPatches
                 }
 
                 Plugin.scenesTransitionSetupData = null;
-                MultipliedScoreAccessor(ref __result) = -__result.multipliedScore;
+
+                var levelCompletionResultsBase = (LevelCompletionResultsBase)__result;
+                LevelScoreAccessor(ref levelCompletionResultsBase) = new LevelScore(-__result.score.multiplied, __result.score.modified, __result.score.maxMultiplied, __result.score.maxModified);
             }
         }
     }
