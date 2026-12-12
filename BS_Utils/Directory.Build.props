@@ -1,8 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- This file contains project properties used by the build. -->
 <Project>
-    <PropertyGroup>
-        <ImportBSMTTargets>True</ImportBSMTTargets>
-        <BSMTProjectType>BSIPA</BSMTProjectType>
-    </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>BS Utils</PackageId>
+    <Title>BS_Utils</Title>
+    <Authors>Kyle1413</Authors>
+    <Version>1.14.4</Version>
+    <GameVersion>1.44.2</GameVersion>
+    <Description>A basic library for Beat Saber mods to use.</Description>
+    <RepositoryUrl>https://github.com/Kylemc1413/Beat-Saber-Utils</RepositoryUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <DependsOn Include="BSIPA" Version="^4.3.8" />
+    <DependsOn Include="Ini Parser" Version="^2.5.9" />
+  </ItemGroup>
+
 </Project>
