@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 15
 VisualStudioVersion = 15.0.27703.2042
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Beat Saber Utils", "Beat Saber Utils\Beat Saber Utils.csproj", "{F90A0F89-D132-4473-AA4C-E5984F4B4458}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BS_Utils", "BS_Utils\BS_Utils.csproj", "{F90A0F89-D132-4473-AA4C-E5984F4B4458}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

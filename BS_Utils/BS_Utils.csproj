@@ -6,8 +6,6 @@
         <LangVersion>8</LangVersion>
         <Nullable>disable</Nullable>
         <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
-        <AssemblyName>BS_Utils</AssemblyName>
-        <RootNamespace>BS_Utils</RootNamespace>
         <LocalRefsDir Condition="Exists('..\Refs')">..\Refs</LocalRefsDir>
         <BeatSaberDir>$(LocalRefsDir)</BeatSaberDir>
         <AppOutputBase>$(MSBuildProjectDirectory)\</AppOutputBase>
@@ -133,7 +131,7 @@
 
     <ItemGroup>
         <None Include="Directory.Build.props" Condition="Exists('Directory.Build.props')" Visible="false" />
-        <None Include="Beat Saber Utils.csproj.user" Condition="Exists('Beat Saber Utils.csproj.user')" />
+        <None Include="BS_Utils.csproj.user" Condition="Exists('BS_Utils.csproj.user')" />
     </ItemGroup>
 
     <ItemGroup>
